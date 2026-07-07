@@ -4,6 +4,49 @@ All notable changes to AER-Skills are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-07-07
+
+### Added
+
+- `aer-preregistration` — a 15th lifecycle skill for experimental and
+  primary-data work: pre-analysis plans, power/MDE-justified sample sizing,
+  AEA RCT Registry mechanics, and the pre-specified-vs-exploratory discipline.
+  Wired into the workflow router (as an ex-ante detour after identification),
+  the routing-scenario gate, the plugin manifests, and the workflow map.
+- Four method demos under the numeric-correctness contract (20 new
+  `NUMERIC-CHECK` assertions):
+  - `sun-abraham-demo` — the naive dynamic TWFE event study is a contaminated
+    cross-cohort mixture under heterogeneous dynamics; the Sun-Abraham (2021)
+    interaction-weighted estimator recovers the true dynamic path inside one
+    saturated regression.
+  - `lee-bounds-demo` — differential attrition breaks point identification; Lee
+    (2009) trimming bounds recover a valid interval, collapsing to point ID
+    under symmetric attrition.
+  - `sensitivity-rv-demo` — coefficient stability does not bound omitted-variable
+    bias; the Cinelli-Hazlett (2020) bias factor reproduces the confounded
+    estimate and the robustness value reads back the confounding strength that
+    manufactured a spurious effect.
+  - `power-mde-demo` — the analytic minimum detectable effect is exactly the
+    target-power effect, and an underpowered design exaggerates the estimates it
+    manages to detect (Type-M).
+- Referee-simulation calibration harness (`scripts/referee_calibration.py`,
+  `make referee-calibration`): parses the score-to-verdict block from a referee
+  run and fails if the stated verdict drifts from the rubric mapping in
+  `docs/referee-report-rubric.md`. Closes the deferred v1.3 roadmap backlog item;
+  added as the tenth enforced quality gate and run in preflight and CI, with 19
+  new unit tests.
+- `docs/methods-coverage-matrix.md` — one page mapping every method to its
+  runnable demo, routing skill, verified reference, and StatsPAI tool.
+- Three Crossref-verified references (Sun-Abraham already present; Lee 2009,
+  Cinelli-Hazlett 2020, McKenzie 2012, Duflo-Glennerster-Kremer 2007), with
+  recorded index responses for the hermetic offline gate.
+- StatsPAI tool registry expanded from 51 to 53 bindings (`robustness_value`,
+  `lee_bounds`), kept in sync with the `aer-statspai` hub and the `aer-robustness`
+  bindings table.
+- Methods reference: partial-R² robustness value, Lee bounds, and a new
+  experimental-design/power section; glossary entries for Lee bounds, minimum
+  detectable effect, robustness value, and the Type-M exaggeration ratio.
+
 ## [1.3.0] - 2026-07-02
 
 ### Added
@@ -120,6 +163,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   desk-rejection audit, citation-integrity protocol, classic and modern AER
   exemplar lists.
 
+[1.4.0]: https://github.com/brycewang-stanford/AER-Skills/releases/tag/v1.4.0
 [1.3.0]: https://github.com/brycewang-stanford/AER-Skills/releases/tag/v1.3.0
 [1.2.0]: https://github.com/brycewang-stanford/AER-Skills/releases/tag/v1.2.0
 [1.1.1]: https://github.com/brycewang-stanford/AER-Skills/compare/620b14e...cbbbd38

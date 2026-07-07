@@ -180,6 +180,15 @@ An event-study estimator that interacts relative-time dummies with cohort
 indicators and aggregates with proper weights, avoiding the contamination of
 TWFE event-study coefficients (`sun_abraham_2021`).
 
+### Lee bounds
+Sharp bounds on a treatment effect when the treatment changes who is *observed*
+(differential attrition, or selection into employment). Under a monotonicity
+assumption — treatment moves selection one way, leaving a well-defined
+always-observed subpopulation — the higher-selection arm is trimmed by its
+excess-selection fraction from one tail to bound the effect; the result is an
+identified *interval*, not a point (`lee_2009`). Runnable anatomy:
+[`examples/lee-bounds-demo/`](../examples/lee-bounds-demo/).
+
 ### Local-linear regression (RDD)
 The modern RDD workhorse: a first-order polynomial fit on each side of the cutoff
 within an MSE-optimal bandwidth, usually with a triangular kernel that puts most
@@ -208,6 +217,14 @@ variant (`athey_etal_2021`; the interactive-fixed-effects sibling is
 `xu_2017`). The design of choice when treated units load differently on
 common factors, so parallel trends fails structurally. Runnable anatomy:
 [`examples/matrix-completion-demo/`](../examples/matrix-completion-demo/).
+
+### Minimum detectable effect (MDE)
+The smallest true effect a design can detect at a stated power and size:
+`MDE = (z_power + z_{1-alpha/2}) * sigma * sqrt(1 / (p (1-p) N))` for a two-arm
+trial. Size the sample from the MDE and benchmark it against the smallest
+economically interesting effect; correct for clustering (design effect
+`1 + (m-1)ρ`) and attrition (`duflo_glennerster_kremer_2007`, `mckenzie_2012`).
+Runnable anatomy: [`examples/power-mde-demo/`](../examples/power-mde-demo/).
 
 ### MSE-optimal bandwidth
 The bandwidth that minimizes the mean squared error of the local-linear RDD
@@ -304,6 +321,15 @@ The RDD confidence interval that recenters for the bias introduced by the
 MSE-optimal bandwidth and inflates the variance accordingly; the `rdrobust`
 default (`calonico_cattaneo_titiunik_2014`).
 
+### Robustness value (Cinelli-Hazlett)
+The partial R² a confounder must have with *both* treatment and outcome to move
+the estimate by a stated fraction (or to insignificance). Computed from the
+reported `t`-statistic and degrees of freedom, it summarizes sensitivity to
+omitted-variable bias in one number — and, benchmarked against observed
+covariates, replaces the fallacy that "the coefficient barely moved" bounds bias
+(`cinelli_hazlett_2020`). Runnable anatomy:
+[`examples/sensitivity-rv-demo/`](../examples/sensitivity-rv-demo/).
+
 ### Rotemberg weights
 The weights that reveal which exposure *shares* drive a Bartik/shift-share
 estimate. Reporting them — and inspecting the top-weighted shares for
@@ -335,6 +361,14 @@ The regression of an outcome on a treatment dummy with unit and time fixed
 effects. Unbiased for a single simultaneous treatment with homogeneous effects;
 biased — sometimes sign-flipped — under staggered timing with dynamic effects
 (`dechaisemartin_dhaultfoeuille_2020`).
+
+### Type-M (exaggeration) ratio
+The factor by which a design overstates an effect *conditional on reaching
+significance*. Underpowered designs do not merely miss more often; when they
+"win" they inflate the magnitude, so a significant estimate from a low-power
+study is upward-biased. The reason honest power calculations and pre-registration
+matter (Gelman-Carlin). Runnable anatomy:
+[`examples/power-mde-demo/`](../examples/power-mde-demo/).
 
 ### Weak instrument
 An instrument only mildly correlated with the endogenous regressor, which biases

@@ -127,6 +127,8 @@ registry lives in `skills/aer-statspai/SKILL.md`.
 | Spatial correlation | `conley` | ignoring spatial dependence in geographic data |
 | Pre-trends sensitivity | `honest_did`, `honest_did_from_result` | asserting parallel trends from a flat pre-period |
 | Selection on unobservables | `oster_delta`, `oster_bounds`, `sensitivity_from_result` | a hand-rolled "controls barely move the coefficient" claim |
+| Robustness value (partial R²) | `robustness_value` | a coefficient-stability table with no partial-R² sensitivity |
+| Differential attrition | `lee_bounds` | assuming attrition is "balanced" without trimming bounds |
 | Observational confounding | `evalue_from_result` | a verbal "unobservables would have to be huge" argument |
 | Heterogeneity / CATE | `causal_forest`, `metalearner` | subgroup splits mined until one is significant |
 | Multiple-outcome FWER | `romano_wolf` | reporting many outcomes with uncorrected p-values |

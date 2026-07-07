@@ -275,6 +275,22 @@ EXPECTED_EXAMPLE_DEMOS = {
         "README.md",
         "matrix_completion_demo.py",
     },
+    "sun-abraham-demo": {
+        "README.md",
+        "sun_abraham_demo.py",
+    },
+    "lee-bounds-demo": {
+        "README.md",
+        "lee_bounds_demo.py",
+    },
+    "sensitivity-rv-demo": {
+        "README.md",
+        "sensitivity_rv_demo.py",
+    },
+    "power-mde-demo": {
+        "README.md",
+        "power_mde_demo.py",
+    },
 }
 TEXT_SUFFIXES = {
     "",

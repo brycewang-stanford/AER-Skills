@@ -20,7 +20,7 @@ AI 辅助写实证论文最大的风险不是写不出来，而是三种"看起�
 - **工具绑定契约**：方法 skill 只能路由到已验证的工具注册表，不允许现场手搓估计量；
 - **验证工具自身有单元测试**，全部门在 CI 上每次 push 强制执行。
 
-覆盖 14 个 skill：选题 → 文献定位 → 识别策略 → 稳健性 → 正文 → 引言 → 表图 → 全稿一致性审计 → 对抗性模拟审稿 → 复现包 → 投稿 → R&R 回复。有一篇虚构论文走完全部 12 步的端到端 walkthrough。
+覆盖 15 个 skill：选题 → 文献定位 → 识别策略 → 稳健性 → 正文 → 引言 → 表图 → 全稿一致性审计 → 对抗性模拟审稿 → 复现包 → 投稿 → R&R 回复。有一篇虚构论文走完全部 12 步的端到端 walkthrough。
 
 GitHub：https://github.com/brycewang-stanford/AER-Skills （MIT，中英双语文档）
 
@@ -40,7 +40,7 @@ GitHub：https://github.com/brycewang-stanford/AER-Skills （MIT，中英双语�
 ✅ 投稿前先过自己的"模拟审稿人"：desk screen + 3 位对抗性 referee
 ✅ AEA 合规复现包骨架直接脚手架生成
 
-14 个 skill 覆盖选题到 R&R，中英双语文档，MIT 开源。
+15 个 skill 覆盖选题到 R&R，中英双语文档，MIT 开源。
 搜索 GitHub: AER-Skills
 
 #经济学 #学术写作 #AI工具 #计量经济学 #论文

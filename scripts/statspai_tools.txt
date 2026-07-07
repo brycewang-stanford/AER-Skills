@@ -83,7 +83,11 @@ twoway_cluster
 conley
 ri_test
 sensitivity_from_result
+robustness_value
 oster_delta
 oster_bounds
 evalue_from_result
 romano_wolf
+
+# --- Partial identification (sample selection / attrition) ---
+lee_bounds

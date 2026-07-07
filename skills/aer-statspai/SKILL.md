@@ -127,7 +127,8 @@ execution surface.
 | DML / causal ML | Cross-fit nuisance; honest CIs | `dml`, `causal_forest`, `metalearner`, `tmle`, `aipw` |
 | Distributional effects | Quantile treatment effects when the mean hides the action | `qte` |
 | Robustness / few-cluster inference | Specification curve; cluster-robust variance; exact randomization tests | `spec_curve`, `wild_cluster_bootstrap`, `twoway_cluster`, `conley`, `ri_test` |
-| Sensitivity to confounding / multiplicity | Oster δ-R²; FWER control | `oster_delta`, `oster_bounds`, `romano_wolf` |
+| Sensitivity to confounding / multiplicity | Oster δ-R²; Cinelli-Hazlett robustness value; FWER control | `oster_delta`, `oster_bounds`, `robustness_value`, `romano_wolf` |
+| Partial identification under attrition | Lee (2009) trimming bounds when selection is differential | `lee_bounds` |
 
 When in doubt about *whether* an estimator is appropriate, that decision belongs
 to `aer-identification`. This table is for *how* to run the one you've chosen.
@@ -145,6 +146,8 @@ re-specify the model:
 
 - `honest_did_from_result` — Rambachan-Roth (2023) honest bounds for DiD
 - `sensitivity_from_result` — Oster (2019) δ / unobserved-confounding bounds
+- `robustness_value` — Cinelli-Hazlett (2020) partial-R² robustness value and bias factor
+- `lee_bounds` — Lee (2009) trimming bounds under differential attrition
 - `evalue_from_result` — E-value for observational designs
 
 ## Publication Export — Hand Off to `aer-tables-figures`
