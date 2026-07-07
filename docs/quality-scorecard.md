@@ -2,23 +2,23 @@
 
 <!-- GENERATED FILE. Edit scripts/quality_scorecard.py, then run: make scorecard -->
 
-Machine-generated for **v1.3.0** by `scripts/quality_scorecard.py`; regenerate with `make scorecard`. Preflight fails if this page drifts from what the tooling measures.
+Machine-generated for **v1.4.0** by `scripts/quality_scorecard.py`; regenerate with `make scorecard`. Preflight fails if this page drifts from what the tooling measures.
 
 ## Headline numbers
 
 | Metric | Value |
 |---|---|
-| Skills in the bundle | 14 |
-| Skills at grade A (score >= 90) | 14 |
+| Skills in the bundle | 15 |
+| Skills at grade A (score >= 90) | 15 |
 | Lowest skill-audit score (gate: >= 85) | 90.0 |
 | Lowest substance-anchor count (gate: >= 8) | 9 |
-| Runnable demos under the numeric-check contract | 16 |
-| NUMERIC-CHECK assertions across demos | 68 |
-| Verified bibliography entries | 46 |
-| Recorded index responses (hermetic offline verification) | 48 |
+| Runnable demos under the numeric-check contract | 20 |
+| NUMERIC-CHECK assertions across demos | 88 |
+| Verified bibliography entries | 50 |
+| Recorded index responses (hermetic offline verification) | 52 |
 | Citation gold tuples / groundedness cases | 12 / 15 |
-| Validated StatsPAI tool bindings | 51 |
-| Enforced quality gates | 9 |
+| Validated StatsPAI tool bindings | 53 |
+| Enforced quality gates | 10 |
 
 ## Gate inventory
 
@@ -31,6 +31,7 @@ Machine-generated for **v1.3.0** by `scripts/quality_scorecard.py`; regenerate w
 | Citation verification (offline) | `make verify-citations` | every bib entry matches its recorded Crossref response |
 | Citation groundedness | `make verify-citations-groundedness` | every prose citation resolves to a verified bib entry |
 | Example smoke + numeric contract | `make smoke-examples` | every demo runs and every NUMERIC-CHECK passes |
+| Referee-simulation calibration | `make referee-calibration` | every scored referee run maps to the rubric verdict it states |
 | Quality-tooling unit tests | `make test` | the validators themselves are tested |
 | Scorecard drift | `make scorecard` | this page always matches what the tooling measures |
 
@@ -38,19 +39,20 @@ Machine-generated for **v1.3.0** by `scripts/quality_scorecard.py`; regenerate w
 
 | Skill | Score | Grade | Substance anchors |
 |---|---|---|---|
+| `aer-preregistration` | 100.0 | A | 22 |
 | `aer-tables-figures` | 100.0 | A | 36 |
 | `aer-topic-selection` | 100.0 | A | 12 |
 | `aer-introduction` | 97.9 | A | 17 |
-| `aer-workflow` | 97.5 | A | 18 |
-| `aer-robustness` | 97.4 | A | 15 |
 | `aer-submission` | 97.2 | A | 16 |
+| `aer-robustness` | 97.0 | A | 15 |
 | `aer-literature` | 96.8 | A | 9 |
+| `aer-workflow` | 96.3 | A | 21 |
 | `aer-consistency` | 96.2 | A | 34 |
 | `aer-referee-sim` | 95.7 | A | 13 |
 | `aer-replication` | 94.9 | A | 15 |
 | `aer-rebuttal` | 94.3 | A | 10 |
 | `aer-identification` | 94.0 | A | 12 |
-| `aer-statspai` | 94.0 | A | 14 |
+| `aer-statspai` | 93.5 | A | 14 |
 | `aer-paper-body` | 90.0 | A | 19 |
 
 ## Demo numeric contracts
@@ -62,16 +64,20 @@ Machine-generated for **v1.3.0** by `scripts/quality_scorecard.py`; regenerate w
 | [`few-clusters-demo/`](../examples/few-clusters-demo/) | few_clusters_demo.py | 4 |
 | [`honest-did-demo/`](../examples/honest-did-demo/) | honest_did_demo.py | 4 |
 | [`iv-weak-instrument-demo/`](../examples/iv-weak-instrument-demo/) | iv_weak_instrument_demo.py | 3 |
+| [`lee-bounds-demo/`](../examples/lee-bounds-demo/) | lee_bounds_demo.py | 5 |
 | [`lp-did-demo/`](../examples/lp-did-demo/) | lp_did_demo.py | 4 |
 | [`matrix-completion-demo/`](../examples/matrix-completion-demo/) | matrix_completion_demo.py | 4 |
 | [`multiple-testing-demo/`](../examples/multiple-testing-demo/) | multiple_testing_demo.py | 6 |
 | [`oster-ovb-demo/`](../examples/oster-ovb-demo/) | oster_ovb_demo.py | 4 |
+| [`power-mde-demo/`](../examples/power-mde-demo/) | power_mde_demo.py | 5 |
 | [`qte-demo/`](../examples/qte-demo/) | qte_demo.py | 5 |
 | [`randomization-inference-demo/`](../examples/randomization-inference-demo/) | randomization_inference_demo.py | 4 |
 | [`rdd-polynomial-demo/`](../examples/rdd-polynomial-demo/) | rdd_polynomial_demo.py | 4 |
+| [`sensitivity-rv-demo/`](../examples/sensitivity-rv-demo/) | sensitivity_rv_demo.py | 6 |
 | [`shift-share-demo/`](../examples/shift-share-demo/) | shift_share_demo.py | 4 |
 | [`spec-curve-demo/`](../examples/spec-curve-demo/) | spec_curve_demo.py | 4 |
 | [`staggered-did-demo/`](../examples/staggered-did-demo/) | staggered_did_demo.R, staggered_did_demo.py | 5 |
+| [`sun-abraham-demo/`](../examples/sun-abraham-demo/) | sun_abraham_demo.py | 4 |
 | [`synthetic-control-demo/`](../examples/synthetic-control-demo/) | synthetic_control_demo.py | 4 |
 
 Every assertion pins an estimate to a known truth within a stated tolerance; `make smoke-examples` fails a demo that emits none or reports a FAIL. See [`../examples/README.md`](../examples/README.md) for the contract and [`roadmap.md`](roadmap.md) for the operating definition these numbers serve.

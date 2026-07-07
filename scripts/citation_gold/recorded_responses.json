@@ -26,6 +26,30 @@
       "venue": "Experimental Economics",
       "status": "ok"
     },
+    "10.1016/S1573-4471(07)04061-2": {
+      "found": true,
+      "source": "crossref",
+      "title": "Using Randomization in Development Economics Research: A Toolkit",
+      "surnames": [
+        "duflo",
+        "glennerster",
+        "kremer"
+      ],
+      "year": 2007,
+      "venue": "Handbook of Development Economics",
+      "status": "ok"
+    },
+    "10.1016/j.jdeveco.2012.01.002": {
+      "found": true,
+      "source": "crossref",
+      "title": "Beyond baseline and follow-up: The case for more T in experiments",
+      "surnames": [
+        "mckenzie"
+      ],
+      "year": 2012,
+      "venue": "Journal of Development Economics",
+      "status": "ok"
+    },
     "10.1016/j.jeconom.2007.05.005": {
       "found": true,
       "source": "crossref",
@@ -277,6 +301,17 @@
       "venue": "The Econometrics Journal",
       "status": "ok"
     },
+    "10.1111/j.1467-937X.2009.00536.x": {
+      "found": true,
+      "source": "crossref",
+      "title": "Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects",
+      "surnames": [
+        "lee"
+      ],
+      "year": 2009,
+      "venue": "Review of Economic Studies",
+      "status": "ok"
+    },
     "10.1111/j.1468-0262.2005.00615.x": {
       "found": true,
       "source": "crossref",
@@ -287,6 +322,18 @@
       ],
       "year": 2005,
       "venue": "Econometrica",
+      "status": "ok"
+    },
+    "10.1111/rssb.12348": {
+      "found": true,
+      "source": "crossref",
+      "title": "Making Sense of Sensitivity: Extending Omitted Variable Bias",
+      "surnames": [
+        "cinelli",
+        "hazlett"
+      ],
+      "year": 2020,
+      "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
       "status": "ok"
     },
     "10.1146/annurev-economics-080218-025643": {

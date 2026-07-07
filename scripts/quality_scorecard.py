@@ -45,6 +45,8 @@ GATES = (
      "every prose citation resolves to a verified bib entry"),
     ("Example smoke + numeric contract", "make smoke-examples",
      "every demo runs and every NUMERIC-CHECK passes"),
+    ("Referee-simulation calibration", "make referee-calibration",
+     "every scored referee run maps to the rubric verdict it states"),
     ("Quality-tooling unit tests", "make test",
      "the validators themselves are tested"),
     ("Scorecard drift", "make scorecard",

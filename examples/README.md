@@ -31,6 +31,10 @@ Worked examples that show what the skills produce in practice.
 | [`lp-did-demo/`](lp-did-demo/) | Runnable Python simulation showing why pooled TWFE event studies are contaminated under staggered adoption with heterogeneous dynamics and LP-DiD with clean controls recovers the true dynamic path |
 | [`bunching-demo/`](bunching-demo/) | Runnable Python simulation showing how excess mass at a tax kink identifies the earnings elasticity (Saez), with oracle-vs-feasible counterfactuals and two falsification worlds |
 | [`matrix-completion-demo/`](matrix-completion-demo/) | Runnable Python simulation showing why DiD is structurally biased under interactive fixed effects and low-rank matrix-completion imputation recovers the truth — including the rank-sensitivity caveat |
+| [`sun-abraham-demo/`](sun-abraham-demo/) | Runnable Python simulation showing why the naive dynamic TWFE event study is a contaminated cross-cohort mixture under heterogeneous dynamics and the Sun-Abraham interaction-weighted estimator recovers the true dynamic path |
+| [`lee-bounds-demo/`](lee-bounds-demo/) | Runnable Python simulation showing why differential attrition breaks point identification in an RCT and Lee (2009) trimming bounds recover a valid interval around the always-selected effect |
+| [`sensitivity-rv-demo/`](sensitivity-rv-demo/) | Runnable Python simulation showing why coefficient stability does not bound omitted-variable bias and the Cinelli-Hazlett robustness value reports the partial R-squared a confounder needs to overturn the result |
+| [`power-mde-demo/`](power-mde-demo/) | Runnable Python simulation showing why the analytic minimum detectable effect is exactly the target-power effect and an underpowered design exaggerates the estimates it manages to detect (Type-M) |
 
 ## How to Use
 

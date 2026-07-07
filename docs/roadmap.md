@@ -72,8 +72,40 @@ Items 1–5 shipped by v1.1.0 + PR #2. This sprint ships 6–7 and everything be
 
 ## Appendix — known method-coverage gaps (candidate demos for v1.3)
 
-- Bunching estimators (`bunching`, `notch`) — kink/notch designs.
-- Quantile treatment effects (`qte`, `ivqreg`) — distributional effects.
-- Matrix completion / gsynth — factor-model counterfactuals beyond classic synth.
-- Randomization inference (`ri_test`) as a first-class demo rather than a robustness aside.
-- LP-DiD / local projections for macro-empirical designs.
+All five shipped in v1.3:
+
+- Bunching estimators (`bunching`, `notch`) — kink/notch designs. ✅
+- Quantile treatment effects (`qte`, `ivqreg`) — distributional effects. ✅
+- Matrix completion / gsynth — factor-model counterfactuals beyond classic synth. ✅
+- Randomization inference (`ri_test`) as a first-class demo rather than a robustness aside. ✅
+- LP-DiD / local projections for macro-empirical designs. ✅
+
+---
+
+## v1.4 sprint — ex-ante credibility + heterogeneity-robust methods (2026-07-07)
+
+Baseline: v1.3.0 (14 skills, 16 demos, 68 checks, 9 gates). Target: v1.4.0.
+The theme is to extend the lifecycle **backward to design time** and forward to
+two methods AER referees now request by name.
+
+| Deliverable | Acceptance criterion | Status |
+|---|---|---|
+| `aer-preregistration` skill (15th) | PAP, power/MDE, AEA RCT Registry; routed in `aer-workflow`; scenario in the routing gate; ≥85 audit / ≥8 anchors | ✅ |
+| Sun-Abraham interaction-weighted event-study demo | ≥3 `NUMERIC-CHECK`; recovers true ATT(l), naive TWFE shown contaminated; smoke-green | ✅ |
+| Lee-bounds partial-identification demo | interval covers the truth; naive contrast biased; collapses to point ID under symmetric attrition | ✅ |
+| Cinelli-Hazlett robustness-value demo | bias factor reproduces the confounded estimate; RV reads back the confounding strength | ✅ |
+| Power/MDE demo | analytic MDE attains target power; Type-M exaggeration under low power | ✅ |
+| Referee-sim calibration harness | score→verdict mapping executable; worked example self-consistent; new gate in preflight + CI; unit-tested | ✅ |
+| Methods coverage matrix + reference/glossary rows | every new method mapped to demo × skill × bib × tool; groundedness-clean | ✅ |
+| v1.4.0 release | manifests, `CITATION.cff`, `CHANGELOG`, scorecard, both READMEs updated symmetrically | ✅ |
+
+Result on 2026-07-07: 15 skills (all ≥90), 20 runnable demos, 88 `NUMERIC-CHECK`
+assertions, 50 verified references, 53 tool bindings, and 10 CI-enforced gates.
+
+### Appendix — candidate methods for a future sprint
+
+- Marginal treatment effects / local IV (Heckman-Vytlacil) — selection on gains.
+- Regression kink design (`rkd`) as a distinct demo from bunching.
+- de Chaisemartin-D'Haultfœuille `did_multiplegt_dyn` continuous/dose treatment.
+- Difference-in-discontinuities for policy-at-a-threshold-over-time designs.
+- Changes-in-changes (Athey-Imbens) as a distributional DiD.

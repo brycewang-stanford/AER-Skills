@@ -13,7 +13,7 @@
 - every runnable demo pins its estimates to a known truth ± tolerance — "runs but wrong" fails
 - method skills route to a validated tool registry; no hand-rolling
 
-**3/** Coverage: 14 skills across the whole lifecycle — topic selection → literature (with citation verification) → identification → robustness → body → intro → exhibits → full-manuscript consistency audit → adversarial referee simulation → AEA-compliant replication package → submission → R&R rebuttal.
+**3/** Coverage: 15 skills across the whole lifecycle — topic selection → literature (with citation verification) → identification → robustness → body → intro → exhibits → full-manuscript consistency audit → adversarial referee simulation → AEA-compliant replication package → submission → R&R rebuttal.
 
 **4/** The demos double as regression tests: staggered DiD, weak IV, RDD, synthetic control, shift-share, few clusters, multiple testing, spec curves, Oster bounds, honest DiD, DML, bunching, QTE, LP-DiD, matrix completion, randomization inference. Each pinned to Monte Carlo truth.
 

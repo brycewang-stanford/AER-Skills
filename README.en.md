@@ -8,7 +8,7 @@
 [![CI](https://github.com/brycewang-stanford/AER-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/brycewang-stanford/AER-Skills/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/brycewang-stanford/AER-Skills)](https://github.com/brycewang-stanford/AER-Skills/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Quality gates](https://img.shields.io/badge/quality%20gates-9%20enforced-brightgreen)](docs/quality-scorecard.md)
+[![Quality gates](https://img.shields.io/badge/quality%20gates-10%20enforced-brightgreen)](docs/quality-scorecard.md)
 [![Top-5 focused](https://img.shields.io/badge/focus-AER%20%2F%20AER%3AInsights%20%2F%20AEJ-1f6feb)](docs/workflow-map.md)
 [![Workflow](https://img.shields.io/badge/workflow-identification--driven-blue)](docs/design-principles.md)
 [![Claude Code](https://img.shields.io/badge/agent-Claude%20Code-cc785c)](docs/installation-claude.md)
@@ -21,6 +21,18 @@ Agent skills for **selecting, positioning, writing, identifying, formatting, int
 This repository is opinionated. It is **not** a generic economics writing toolbox. It is a **top-5 economics skill stack** for: identification-first empirics, AEA-policy-compliant replication packages, Keith-Head-style introductions, AER-style booktabs tables, and editor-efficient rebuttals.
 
 ## Recent Upgrades
+
+v1.4 extends the lifecycle to **ex-ante design** and closes two referee-frontier
+method gaps. It adds a 15th skill,
+[`aer-preregistration`](skills/aer-preregistration/SKILL.md) (pre-analysis plan,
+power/MDE-justified sample size, AEA RCT Registry), **4 new numeric-contract
+demos** (Sun-Abraham interaction-weighted event study, Lee-bounds partial
+identification, the Cinelli-Hazlett robustness value, and power/MDE with the
+Type-M exaggeration ratio — 20 new assertions), a
+[referee-calibration harness](scripts/referee_calibration.py) that turns the
+simulation's score-to-verdict mapping into an executable gate, and a
+[methods coverage matrix](docs/methods-coverage-matrix.md). See the
+[CHANGELOG](CHANGELOG.md).
 
 v1.3 closes the method-coverage gaps listed in the roadmap: **5 new
 numeric-contract demos** (randomization inference, QTE, LP-DiD, bunching,
@@ -83,7 +95,7 @@ Generic "scientific writing" skills (e.g. [Nature-Paper-Skills](https://github.c
 /reload-plugins
 ```
 
-All fourteen skills are then available automatically.
+All fifteen skills are then available automatically.
 
 ### Option B — Scripted Install
 
@@ -156,6 +168,7 @@ See [docs/workflow-map.md](docs/workflow-map.md).
 | [`aer-topic-selection`](skills/aer-topic-selection/SKILL.md) | Top-5 bar test, novelty audit, AER vs Insights vs AEJ routing. |
 | [`aer-literature`](skills/aer-literature/SKILL.md) | Closest-papers map, positioning moves, and the citation-integrity protocol — every reference verified, no hallucinated citations. |
 | [`aer-identification`](skills/aer-identification/SKILL.md) | DiD (staggered), IV (weak-IV-robust), RDD, SCM, shift-share/Bartik. |
+| [`aer-preregistration`](skills/aer-preregistration/SKILL.md) | Ex-ante gate for experiments and primary-data collection: pre-analysis plan, power/MDE-justified sample size, AEA RCT Registry, pre-specified vs. exploratory. |
 | [`aer-robustness`](skills/aer-robustness/SKILL.md) | Robustness, heterogeneity, mechanism, placebo. Referee-anticipating. |
 | [`aer-paper-body`](skills/aer-paper-body/SKILL.md) | Body sections — background, data, empirical strategy, finding-first results narration, magnitude interpretation, mechanisms, conclusion. |
 | [`aer-introduction`](skills/aer-introduction/SKILL.md) | Keith Head five-paragraph formula + 100-word abstract drafting. |
@@ -289,6 +302,10 @@ See the full examples index in [examples/README.md](examples/README.md).
 | [`examples/lp-did-demo/`](examples/lp-did-demo/) | Runnable Python simulation showing why pooled TWFE event studies are contaminated under staggered adoption with heterogeneous dynamics and LP-DiD with clean controls recovers the true dynamic path |
 | [`examples/bunching-demo/`](examples/bunching-demo/) | Runnable Python simulation showing how excess mass at a tax kink identifies the earnings elasticity (Saez), with oracle-vs-feasible counterfactuals and two falsification worlds |
 | [`examples/matrix-completion-demo/`](examples/matrix-completion-demo/) | Runnable Python simulation showing why DiD is structurally biased under interactive fixed effects and low-rank matrix-completion imputation recovers the truth — including the rank-sensitivity caveat |
+| [`examples/sun-abraham-demo/`](examples/sun-abraham-demo/) | Runnable Python simulation showing why the naive dynamic TWFE event study is a contaminated cross-cohort mixture under heterogeneous dynamics and the Sun-Abraham interaction-weighted estimator recovers the true dynamic path in one saturated regression |
+| [`examples/lee-bounds-demo/`](examples/lee-bounds-demo/) | Runnable Python simulation showing why differential attrition breaks point identification in an RCT and Lee (2009) trimming bounds recover a valid interval around the always-selected effect — the right answer is an interval, not a number |
+| [`examples/sensitivity-rv-demo/`](examples/sensitivity-rv-demo/) | Runnable Python simulation showing why coefficient stability does not bound omitted-variable bias and the Cinelli-Hazlett robustness value reports the partial R-squared a confounder needs to overturn the result |
+| [`examples/power-mde-demo/`](examples/power-mde-demo/) | Runnable Python simulation showing why the analytic minimum detectable effect is exactly the target-power effect and an underpowered design exaggerates the estimates it manages to detect (Type-M) |
 
 ---
 
@@ -317,6 +334,8 @@ Key references:
   checks from an editor/referee perspective
 - [Methods reference](docs/methods-reference.md) — estimator defaults,
   diagnostics, package calls, and BibTeX keys
+- [Methods coverage matrix](docs/methods-coverage-matrix.md) — one page mapping
+  each method to its runnable demo × skill × reference × StatsPAI tool
 - [Style guide](docs/style-guide.md) — sentence- and paragraph-level
   economics prose rules, plus the AI-pattern scrub
 - [Referee report rubric](docs/referee-report-rubric.md) — anchored 0-5
@@ -360,6 +379,7 @@ AER-Skills/
 │   ├── installation-codex.md
 │   ├── launch-kit/             (announcement drafts and archiving steps)
 │   ├── methods-reference.md
+│   ├── methods-coverage-matrix.md
 │   ├── pnas-nexus-publication-plan.md
 │   ├── pnas-nexus-submission-checklist.md
 │   ├── quality-scorecard.md    (machine-generated gate status)
@@ -368,11 +388,12 @@ AER-Skills/
 │   ├── source-register.md
 │   ├── style-guide.md
 │   └── workflow-map.md
-├── skills/                 (14 skill directories — SKILL.md + agents/openai.yaml)
+├── skills/                 (15 skill directories — SKILL.md + agents/openai.yaml)
 │   ├── aer-workflow/
 │   ├── aer-topic-selection/
 │   ├── aer-literature/
 │   ├── aer-identification/
+│   ├── aer-preregistration/
 │   ├── aer-robustness/
 │   ├── aer-paper-body/
 │   ├── aer-introduction/

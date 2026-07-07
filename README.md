@@ -8,7 +8,7 @@
 [![CI](https://github.com/brycewang-stanford/AER-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/brycewang-stanford/AER-Skills/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/brycewang-stanford/AER-Skills)](https://github.com/brycewang-stanford/AER-Skills/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![质量门](https://img.shields.io/badge/quality%20gates-9%20enforced-brightgreen)](docs/quality-scorecard.md)
+[![质量门](https://img.shields.io/badge/quality%20gates-10%20enforced-brightgreen)](docs/quality-scorecard.md)
 [![聚焦](https://img.shields.io/badge/focus-AER%20%2F%20AER%3AInsights%20%2F%20AEJ-1f6feb)](docs/workflow-map.md)
 [![工作流](https://img.shields.io/badge/workflow-识别驱动-blue)](docs/design-principles.md)
 [![Claude Code](https://img.shields.io/badge/agent-Claude%20Code-cc785c)](docs/installation-claude.md)
@@ -21,6 +21,13 @@
 本仓库是有立场的。它**不是**通用经济学写作工具箱，而是一套**面向 top-5 经济学**的 skill 栈：识别优先的实证、AEA 政策合规的复现包、Keith Head 风格的引言、AER 风格的 booktabs 表格、以及对编辑友好的 rebuttal 文体。
 
 ## 最近升级
+
+v1.4 把生命周期向**事前设计**延伸，并补齐两类审稿前沿方法。新增第 15 个 skill
+[`aer-preregistration`](skills/aer-preregistration/SKILL.md)（预分析计划、功效/MDE
+定样本、AEA RCT Registry），**4 个新数值契约 demo**（Sun-Abraham 交互加权事件研究、
+Lee 边界的部分识别、Cinelli-Hazlett 稳健值、功效/MDE 与 Type-M 夸大，共 20 条新断言）、
+把审稿模拟评分-判定映射变成可执行门的[裁判校准脚本](scripts/referee_calibration.py)，
+外加[方法覆盖矩阵](docs/methods-coverage-matrix.md)。详见 [CHANGELOG](CHANGELOG.md)。
 
 v1.3 补齐了路线图列出的方法覆盖缺口：新增 **5 个数值契约 demo**（随机化推断、QTE、LP-DiD、bunching、matrix completion，共 21 条新断言）、7 条经 Crossref 验证的参考文献、StatsPAI 工具注册表扩至 51 个验证绑定，以及 Zenodo 存档元数据与宣发材料包。详见 [CHANGELOG](CHANGELOG.md)。
 
@@ -79,7 +86,7 @@ Top-5 经济学期刊的硬约束在生命科学类期刊中并不存在：
 /reload-plugins
 ```
 
-之后十四个 skill 会全部自动可用。
+之后十五个 skill 会全部自动可用。
 
 ### 方式 B — 脚本安装
 
@@ -152,6 +159,7 @@ aer-topic-selection
 | [`aer-topic-selection`](skills/aer-topic-selection/SKILL.md) | Top-5 标准检测、新颖性审计、AER/Insights/AEJ 路由。 |
 | [`aer-literature`](skills/aer-literature/SKILL.md) | 最近邻论文地图、定位策略、引用完整性协议 — 每条文献都核验，杜绝幻觉引用。 |
 | [`aer-identification`](skills/aer-identification/SKILL.md) | DiD（错时）、IV（弱 IV 稳健）、RDD、SCM、shift-share/Bartik。 |
+| [`aer-preregistration`](skills/aer-preregistration/SKILL.md) | 实验/一手数据的事前门：预分析计划（PAP）、功效/最小可检测效应（MDE）定样本量、AEA RCT Registry 注册、预设 vs 探索性区分。 |
 | [`aer-robustness`](skills/aer-robustness/SKILL.md) | 稳健性、异质性、机制、安慰剂 — 提前回应审稿人。 |
 | [`aer-paper-body`](skills/aer-paper-body/SKILL.md) | 正文各节写作 — 制度背景、数据、实证策略、"结论先行"的结果叙述、效应量解释、机制、结论。 |
 | [`aer-introduction`](skills/aer-introduction/SKILL.md) | Keith Head 五段式引言公式 + 100 词摘要起草。 |
@@ -274,6 +282,10 @@ make smoke-examples
 | [`examples/lp-did-demo/`](examples/lp-did-demo/) | 可运行的 Python 模拟：错时采纳 + 异质动态下合并 TWFE 事件研究被污染，LP-DiD 用干净对照恢复真实动态路径 |
 | [`examples/bunching-demo/`](examples/bunching-demo/) | 可运行的 Python 模拟：税收 kink 处的超额质量如何识别收入弹性（Saez），含 oracle/可行反事实对比与两个证伪世界 |
 | [`examples/matrix-completion-demo/`](examples/matrix-completion-demo/) | 可运行的 Python 模拟：交互固定效应下 DiD 存在结构性偏差，低秩矩阵补全插补恢复真值——并演示秩敏感性这一失效模式 |
+| [`examples/sun-abraham-demo/`](examples/sun-abraham-demo/) | 可运行的 Python 模拟：异质动态下朴素动态 TWFE 事件研究是被污染的跨队列混合，Sun-Abraham 交互加权估计量在单个饱和回归内恢复真实动态路径 |
+| [`examples/lee-bounds-demo/`](examples/lee-bounds-demo/) | 可运行的 Python 模拟：差异性流失（differential attrition）破坏点识别，Lee (2009) 修剪边界给出"始终被观测"子总体效应的有效区间——正确答案是一个区间而非一个数 |
+| [`examples/sensitivity-rv-demo/`](examples/sensitivity-rv-demo/) | 可运行的 Python 模拟：系数稳定并不能约束遗漏变量偏误，Cinelli-Hazlett 稳健值（robustness value）报告混淆因子需达到的偏 R² 才能推翻结论 |
+| [`examples/power-mde-demo/`](examples/power-mde-demo/) | 可运行的 Python 模拟：解析最小可检测效应恰好是目标功效对应的效应量，功效不足的设计会夸大它侥幸检出的估计（Type-M 夸大） |
 
 ---
 
@@ -301,6 +313,8 @@ make smoke-examples
   投稿前 no-go 检查
 - [Methods reference](docs/methods-reference.md) — 估计量默认值、诊断、包调用，
   以及 BibTeX key
+- [Methods coverage matrix](docs/methods-coverage-matrix.md) — 每个方法到"可运行
+  demo × skill × 参考文献 × StatsPAI 工具"的一页映射
 - [Style guide](docs/style-guide.md) — 经济学论文的句子与段落级文风规则，
   外加 AI 痕迹清除清单
 - [Referee report rubric](docs/referee-report-rubric.md) — `aer-referee-sim`
@@ -343,6 +357,7 @@ AER-Skills/
 │   ├── installation-codex.md
 │   ├── launch-kit/             (发布宣发材料包)
 │   ├── methods-reference.md
+│   ├── methods-coverage-matrix.md
 │   ├── pnas-nexus-publication-plan.md
 │   ├── pnas-nexus-submission-checklist.md
 │   ├── quality-scorecard.md    (机器生成的门状态汇总)
@@ -351,11 +366,12 @@ AER-Skills/
 │   ├── source-register.md
 │   ├── style-guide.md
 │   └── workflow-map.md
-├── skills/                 (14 个 skill 目录 — SKILL.md + agents/openai.yaml)
+├── skills/                 (15 个 skill 目录 — SKILL.md + agents/openai.yaml)
 │   ├── aer-workflow/
 │   ├── aer-topic-selection/
 │   ├── aer-literature/
 │   ├── aer-identification/
+│   ├── aer-preregistration/
 │   ├── aer-robustness/
 │   ├── aer-paper-body/
 │   ├── aer-introduction/
