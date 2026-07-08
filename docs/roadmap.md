@@ -109,3 +109,29 @@ assertions, 50 verified references, 53 tool bindings, and 10 CI-enforced gates.
 - de Chaisemartin-D'Haultfœuille `did_multiplegt_dyn` continuous/dose treatment.
 - Difference-in-discontinuities for policy-at-a-threshold-over-time designs.
 - Changes-in-changes (Athey-Imbens) as a distributional DiD.
+
+---
+
+## v1.5 sprint — self-contained skill depth (2026-07-08)
+
+Baseline: v1.4.0 (15 skills, 20 demos, 88 checks, 10 gates). Target: v1.5.0.
+The theme is **progressive disclosure**: an installed skill (plugin or
+`install_skills.py` copy) must carry its own depth content instead of pointing
+at repo files that do not travel with the install. SKILL.md stays the lean
+router the audit's token budget rewards; a bundled `references/*.md` field
+guide carries the depth.
+
+| Deliverable | Acceptance criterion | Status |
+|---|---|---|
+| Bundled depth references for all lifecycle skills | 14 skills ship `references/*.md` (estimator playbook, robustness menu, intro template, section skeletons, venue router, scoring rubric, audit checklist, response-letter patterns, AEA package checklist, final audit checklist, PAP template, citation-verification protocol, gate map, exhibit cookbook); `aer-statspai` exempt (registry already inline) | ✅ |
+| Bundled-reference gate | `validate_repo.py` fails when a non-exempt skill lacks a bundle, when SKILL.md does not route to a bundled file, or when a mentioned bundle is missing; validator self-test + unit tests | ✅ |
+| Bundled prose under existing gates | groundedness (author-year resolves to `references.bib`), hygiene, unfinished-marker, and link gates all cover `skills/**` and stay green | ✅ |
+| Docs + release metadata | installation guides state the self-contained boundary; both READMEs updated symmetrically; CHANGELOG + manifests + `CITATION.cff` bumped to 1.5.0; scorecard regenerated | ✅ |
+
+### Appendix — carried-forward method candidates (unchanged from v1.4)
+
+- Marginal treatment effects / local IV (Heckman-Vytlacil) — selection on gains.
+- Regression kink design (`rkd`) as a distinct demo from bunching.
+- de Chaisemartin-D'Haultfœuille `did_multiplegt_dyn` continuous/dose treatment.
+- Difference-in-discontinuities for policy-at-a-threshold-over-time designs.
+- Changes-in-changes (Athey-Imbens) as a distributional DiD.

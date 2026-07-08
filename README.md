@@ -22,6 +22,15 @@
 
 ## 最近升级
 
+v1.5 让**安装后的 skill 自包含**：十四个 skill 在自己的目录里捆绑了一份蒸馏的
+`references/*.md` 深度文件——估计量手册、稳健性菜单、引言/摘要模板、章节骨架、
+选刊路由表、审稿评分量规、一致性审计清单、回复信模板、AEA 复现合规清单、
+投稿终审清单、PAP 模板、引用核验协议、工作流 gate 地图、表图 cookbook——
+插件或脚本安装后不再依赖仓库 checkout 也能拿到核心深度内容。
+`scripts/validate_repo.py` 新增捆绑文件门（必须捆绑、SKILL.md 必须路由到它、
+被提及的文件必须存在），捆绑正文同样接受既有的引用 groundedness 与文本卫生门。
+详见 [CHANGELOG](CHANGELOG.md)。
+
 v1.4 把生命周期向**事前设计**延伸，并补齐两类审稿前沿方法。新增第 15 个 skill
 [`aer-preregistration`](skills/aer-preregistration/SKILL.md)（预分析计划、功效/MDE
 定样本、AEA RCT Registry），**4 个新数值契约 demo**（Sun-Abraham 交互加权事件研究、
@@ -101,8 +110,9 @@ python3 scripts/install_skills.py claude
 python3 scripts/install_skills.py codex
 ```
 
-安装脚本会复制完整 skill 目录。更新已有安装时加 `--replace`，正式复制前可用
-`--dry-run` 预览计划中的复制操作。如果想用 skill 引用到的 `templates/` 和
+安装脚本会复制完整 skill 目录（含每个 skill 捆绑的 `references/` 深度文件），
+核心指引安装后即自包含。更新已有安装时加 `--replace`，正式复制前可用
+`--dry-run` 预览计划中的复制操作。如果还想用 skill 引用到的 `templates/` 和
 `examples/` 资源，请保留这个 cloned repository。
 
 ### 第一个提示词
@@ -238,7 +248,7 @@ make smoke-examples
 默认模式会跳过缺少可选依赖的 demo；发布前用 `--strict-deps`，让任何缺失依赖或失败断言
 直接返回非零状态。
 
-质量工具自身也被测试：`make test` 运行 `tests/` 下的 246 个封闭单元测试（无网络、无重依赖），
+质量工具自身也被测试：`make test` 运行 `tests/` 下的 272 个封闭单元测试（无网络、无重依赖），
 覆盖校验器、引用核验器、skill 审计器、冒烟运行器、脚手架与安装器。
 `make scorecard` 重新生成[质量记分卡](docs/quality-scorecard.md)；preflight 会在记分卡
 与实测状态漂移时失败。

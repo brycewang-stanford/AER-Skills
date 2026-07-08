@@ -106,6 +106,14 @@ def gold_tuple_counts() -> tuple[int, int]:
     return len(gold["tuples"]), len(gold.get("groundedness_cases", []))
 
 
+def bundled_reference_count() -> int:
+    return sum(
+        1
+        for path in (ROOT / "skills").glob("aer-*/references/*.md")
+        if path.is_file()
+    )
+
+
 def statspai_tool_count() -> int:
     lines = (ROOT / "scripts" / "statspai_tools.txt").read_text(encoding="utf-8").splitlines()
     return sum(1 for line in lines if line.strip() and not line.strip().startswith("#"))
@@ -145,6 +153,8 @@ def render() -> str:
         f"{recorded_response_count()} |")
     out(f"| Citation gold tuples / groundedness cases | {tuples} / {ground_cases} |")
     out(f"| Validated StatsPAI tool bindings | {statspai_tool_count()} |")
+    out(f"| Bundled skill depth references (self-contained installs) | "
+        f"{bundled_reference_count()} |")
     out(f"| Enforced quality gates | {len(GATES)} |")
     out("")
     out("## Gate inventory")

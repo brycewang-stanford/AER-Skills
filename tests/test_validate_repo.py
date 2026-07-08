@@ -331,3 +331,77 @@ class TestRegistryConsistency:
 
     def test_numeric_check_helper_exists(self):
         assert vr.NUMERIC_CHECK_HELPER.is_file()
+
+
+class TestBundledReferences:
+    """Installed skills must be self-contained via bundled references/*.md."""
+
+    def test_mentions_are_parsed_deduped_and_filtered(self):
+        text = "\n".join(
+            [
+                "Load `references/estimator-playbook.md` first;",
+                "`references/estimator-playbook.md` repeated, plus ignored tokens:",
+                "`docs/methods-reference.md`, `references/`, `references/notes.txt`.",
+            ]
+        )
+        assert vr.bundled_reference_mentions(text) == ["references/estimator-playbook.md"]
+
+    def test_no_mentions_returns_empty(self):
+        assert vr.bundled_reference_mentions("plain prose, `docs/style-guide.md` only") == []
+
+    def test_missing_mentioned_reference_fails(self, tmp_path, monkeypatch):
+        skills = tmp_path / "skills" / "aer-demo"
+        skills.mkdir(parents=True)
+        (skills / "SKILL.md").write_text(
+            "# Demo\n\nLoad `references/missing.md`.\n", encoding="utf-8"
+        )
+        monkeypatch.setattr(vr, "ROOT", tmp_path)
+        errors: list[str] = []
+        vr.check_skill_bundled_references(errors)
+        assert any("references/missing.md" in error for error in errors)
+
+    def test_unmentioned_bundled_reference_fails(self, tmp_path, monkeypatch):
+        skills = tmp_path / "skills" / "aer-demo"
+        (skills / "references").mkdir(parents=True)
+        (skills / "SKILL.md").write_text("# Demo\n\nNo mention here.\n", encoding="utf-8")
+        (skills / "references" / "depth.md").write_text("# Depth\n", encoding="utf-8")
+        monkeypatch.setattr(vr, "ROOT", tmp_path)
+        errors: list[str] = []
+        vr.check_skill_bundled_references(errors)
+        assert any("references/depth.md is never mentioned" in error for error in errors)
+
+    def test_skill_without_bundle_fails_unless_exempt(self, tmp_path, monkeypatch):
+        for name in ("aer-demo", "aer-statspai"):
+            skill = tmp_path / "skills" / name
+            skill.mkdir(parents=True)
+            (skill / "SKILL.md").write_text("# Skill\n", encoding="utf-8")
+        monkeypatch.setattr(vr, "ROOT", tmp_path)
+        errors: list[str] = []
+        vr.check_skill_bundled_references(errors)
+        assert any("skills/aer-demo" in error for error in errors)
+        assert not any("aer-statspai" in error for error in errors)
+
+    def test_consistent_bundle_passes(self, tmp_path, monkeypatch):
+        skill = tmp_path / "skills" / "aer-demo"
+        (skill / "references").mkdir(parents=True)
+        (skill / "SKILL.md").write_text(
+            "# Demo\n\nLoad `references/depth.md` on demand.\n", encoding="utf-8"
+        )
+        (skill / "references" / "depth.md").write_text("# Depth\n", encoding="utf-8")
+        monkeypatch.setattr(vr, "ROOT", tmp_path)
+        errors: list[str] = []
+        vr.check_skill_bundled_references(errors)
+        assert errors == []
+
+    def test_every_shipped_skill_bundles_and_mentions_references(self):
+        for skill_dir in sorted(p for p in (vr.ROOT / "skills").iterdir() if p.is_dir()):
+            text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+            mentions = vr.bundled_reference_mentions(text)
+            for mention in mentions:
+                assert (skill_dir / mention).is_file(), f"{skill_dir.name}: {mention}"
+            if skill_dir.name in vr.SKILLS_WITHOUT_BUNDLED_REFERENCES:
+                continue
+            bundled = sorted((skill_dir / "references").glob("*.md"))
+            assert bundled, f"{skill_dir.name}: no bundled references/*.md"
+            for path in bundled:
+                assert f"references/{path.name}" in mentions, f"{skill_dir.name}: {path.name}"
