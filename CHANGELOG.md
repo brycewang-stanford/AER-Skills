@@ -4,6 +4,37 @@ All notable changes to AER-Skills are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-07-08
+
+### Added
+
+- **Self-contained skills via bundled depth references.** Fourteen skills now
+  ship a distilled `references/*.md` field guide inside the skill directory ---
+  estimator playbook, robustness menu, intro and abstract templates, section
+  skeletons, venue router, referee scoring rubric, consistency audit
+  checklist, rebuttal response patterns, AEA replication-package checklist,
+  submission final audit, PAP template, citation-verification protocol,
+  workflow gate map, and exhibit cookbook --- so an installed skill (plugin or
+  `install_skills.py` copy) carries its core guidance without the repository
+  checkout. `aer-statspai` stays exempt: its validated tool registry is
+  already inline. SKILL.md remains the router; the bundled file carries the
+  depth, keeping SKILL.md inside the audit's token budget.
+- **Bundled-reference gate** in `scripts/validate_repo.py`: every skill
+  (except the documented exemptions) must bundle at least one
+  `references/*.md`, every bundled file must be routed to from its SKILL.md,
+  and every mentioned bundle must exist on disk --- with a validator self-test
+  and seven new unit tests in `tests/test_validate_repo.py`. Bundled prose is
+  automatically covered by the existing citation-groundedness, hygiene,
+  unfinished-marker, and link gates because they scan all of `skills/`.
+
+### Changed
+
+- All fourteen lifecycle SKILL.md files route to their bundled reference at
+  the top of Repository Resources, ahead of checkout-only resources.
+- Installation guides and both READMEs now state what installs self-contained
+  (skill guidance) versus what still needs the checkout (`templates/`,
+  `examples/`, and repo-level `docs/`).
+
 ## [1.4.0] - 2026-07-07
 
 ### Added

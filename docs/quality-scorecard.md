@@ -2,15 +2,15 @@
 
 <!-- GENERATED FILE. Edit scripts/quality_scorecard.py, then run: make scorecard -->
 
-Machine-generated for **v1.4.0** by `scripts/quality_scorecard.py`; regenerate with `make scorecard`. Preflight fails if this page drifts from what the tooling measures.
+Machine-generated for **v1.5.0** by `scripts/quality_scorecard.py`; regenerate with `make scorecard`. Preflight fails if this page drifts from what the tooling measures.
 
 ## Headline numbers
 
 | Metric | Value |
 |---|---|
 | Skills in the bundle | 15 |
-| Skills at grade A (score >= 90) | 15 |
-| Lowest skill-audit score (gate: >= 85) | 90.0 |
+| Skills at grade A (score >= 90) | 14 |
+| Lowest skill-audit score (gate: >= 85) | 89.6 |
 | Lowest substance-anchor count (gate: >= 8) | 9 |
 | Runnable demos under the numeric-check contract | 20 |
 | NUMERIC-CHECK assertions across demos | 88 |
@@ -18,6 +18,7 @@ Machine-generated for **v1.4.0** by `scripts/quality_scorecard.py`; regenerate w
 | Recorded index responses (hermetic offline verification) | 52 |
 | Citation gold tuples / groundedness cases | 12 / 15 |
 | Validated StatsPAI tool bindings | 53 |
+| Bundled skill depth references (self-contained installs) | 14 |
 | Enforced quality gates | 10 |
 
 ## Gate inventory
@@ -40,20 +41,20 @@ Machine-generated for **v1.4.0** by `scripts/quality_scorecard.py`; regenerate w
 | Skill | Score | Grade | Substance anchors |
 |---|---|---|---|
 | `aer-preregistration` | 100.0 | A | 22 |
-| `aer-tables-figures` | 100.0 | A | 36 |
 | `aer-topic-selection` | 100.0 | A | 12 |
-| `aer-introduction` | 97.9 | A | 17 |
-| `aer-submission` | 97.2 | A | 16 |
-| `aer-robustness` | 97.0 | A | 15 |
-| `aer-literature` | 96.8 | A | 9 |
-| `aer-workflow` | 96.3 | A | 21 |
-| `aer-consistency` | 96.2 | A | 34 |
-| `aer-referee-sim` | 95.7 | A | 13 |
-| `aer-replication` | 94.9 | A | 15 |
-| `aer-rebuttal` | 94.3 | A | 10 |
-| `aer-identification` | 94.0 | A | 12 |
+| `aer-tables-figures` | 99.7 | A | 36 |
+| `aer-introduction` | 97.5 | A | 17 |
+| `aer-submission` | 96.8 | A | 16 |
+| `aer-robustness` | 96.6 | A | 15 |
+| `aer-literature` | 96.3 | A | 9 |
+| `aer-workflow` | 96.0 | A | 21 |
+| `aer-consistency` | 95.8 | A | 34 |
+| `aer-referee-sim` | 95.4 | A | 13 |
+| `aer-replication` | 94.6 | A | 15 |
+| `aer-rebuttal` | 93.9 | A | 10 |
+| `aer-identification` | 93.6 | A | 12 |
 | `aer-statspai` | 93.5 | A | 14 |
-| `aer-paper-body` | 90.0 | A | 19 |
+| `aer-paper-body` | 89.6 | B | 19 |
 
 ## Demo numeric contracts
 

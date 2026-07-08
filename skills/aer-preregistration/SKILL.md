@@ -117,6 +117,11 @@ Do not advance to data collection until **all** are true:
 
 ## Repository Resources
 
+Bundled with the installed skill, no repository checkout needed --- read it
+before the repo resources below:
+
+- `references/pap-template.md` --- PAP outline, power/MDE reporting template, registry field checklist
+
 When working from the repo or plugin bundle, load only the relevant resource:
 
 - Power/MDE worked simulation with the Type-M winner's-curse check: `examples/power-mde-demo/`

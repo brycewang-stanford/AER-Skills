@@ -110,6 +110,11 @@ If the user says...
 
 ## Repository Resources
 
+Bundled with the installed skill, no repository checkout needed --- read it
+before the repo resources below:
+
+- `references/gate-map.md` --- the 12-step lifecycle with entry criteria, gates, and artifacts per step
+
 When working from the AER-skills repository or plugin bundle, load only the
 relevant resource:
 

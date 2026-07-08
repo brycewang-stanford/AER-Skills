@@ -22,6 +22,18 @@ This repository is opinionated. It is **not** a generic economics writing toolbo
 
 ## Recent Upgrades
 
+v1.5 makes every installed skill **self-contained**: fourteen skills now bundle
+a distilled `references/*.md` depth file inside the skill directory --- estimator
+playbook, robustness menu, intro/abstract templates, section skeletons, venue
+router, referee scoring rubric, consistency audit checklist, rebuttal response
+patterns, AEA replication checklist, submission final audit, PAP template,
+citation-verification protocol, workflow gate map, and exhibit cookbook --- so
+the plugin or script install carries its core guidance without the repository
+checkout. A new bundled-reference gate in `scripts/validate_repo.py` enforces
+the standard (bundle exists, SKILL.md routes to it, mentioned files exist), and
+the bundled prose sits under the existing citation-groundedness and hygiene
+gates. See the [CHANGELOG](CHANGELOG.md).
+
 v1.4 extends the lifecycle to **ex-ante design** and closes two referee-frontier
 method gaps. It adds a 15th skill,
 [`aer-preregistration`](skills/aer-preregistration/SKILL.md) (pre-analysis plan,
@@ -110,10 +122,12 @@ python3 scripts/install_skills.py claude
 python3 scripts/install_skills.py codex
 ```
 
-The installer copies the full skill directories. Use `--replace` when updating
-an existing install, and `--dry-run` to inspect planned copies first. Keep the
-cloned repository available if you want the `templates/` and `examples/`
-resources referenced by the skills.
+The installer copies the full skill directories, including each skill's
+bundled `references/` depth files, so the core guidance is self-contained
+after installation. Use `--replace` when updating an existing install, and
+`--dry-run` to inspect planned copies first. Keep the cloned repository
+available if you also want the `templates/` and `examples/` resources
+referenced by the skills.
 
 ### First Prompt
 
@@ -254,7 +268,7 @@ The default mode skips demos whose optional dependencies are missing. Use
 `--strict-deps` before release so any missing dependency or failed assertion
 returns a non-zero status.
 
-The quality tooling is itself tested: `make test` runs the 246 hermetic unit
+The quality tooling is itself tested: `make test` runs the 272 hermetic unit
 tests under `tests/` (no network, no optional stacks) covering the validator,
 citation verifier, skill auditor, smoke runner, scaffolder, and installer.
 `make scorecard` regenerates the [quality scorecard](docs/quality-scorecard.md);

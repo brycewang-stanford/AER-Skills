@@ -136,6 +136,11 @@ registry lives in `skills/aer-statspai/SKILL.md`.
 
 ## Repository Resources
 
+Bundled with the installed skill, no repository checkout needed --- read it
+before the repo resources below:
+
+- `references/robustness-menu.md` --- required-vs-optional robustness menu with package calls and reporting formats
+
 When working from the AER-skills repository or plugin bundle, load only the
 resource needed for the paper's design:
 

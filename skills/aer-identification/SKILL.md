@@ -191,6 +191,11 @@ surface. The full registry and chained workflow live in
 
 ## Repository Resources
 
+Bundled with the installed skill, no repository checkout needed --- read it
+before the repo resources below:
+
+- `references/estimator-playbook.md` --- per-design estimands, modern defaults, diagnostics, and referee-objection response scripts
+
 When working from the repo or plugin bundle, load only the relevant resource:
 
 - Estimator defaults, package calls, diagnostics, and citations: `docs/methods-reference.md`

@@ -42,6 +42,9 @@ AGENT_FIELD_LIMITS = {
     "default_prompt": (20, 180),
 }
 ALLOWED_SKILL_TOP_LEVEL = {"SKILL.md", "agents", "scripts", "references", "assets"}
+# Skills whose SKILL.md is already self-contained (e.g. the StatsPAI hub keeps
+# its full validated tool registry inline), so no bundled depth file is needed.
+SKILLS_WITHOUT_BUNDLED_REFERENCES = {"aer-statspai"}
 BANNED_SKILL_FILENAMES = {
     "README.md",
     "INSTALLATION_GUIDE.md",
@@ -907,6 +910,57 @@ def check_skill_resource_links(errors: list[str]) -> None:
                 fail(errors, f"{rel(path)}: listed repository resource missing: {resource}")
 
 
+def bundled_reference_mentions(text: str) -> list[str]:
+    """Backtick-quoted ``references/*.md`` paths mentioned in a SKILL.md.
+
+    Uses the CommonMark-aware ``inline_code_spans`` pairing (not the naive
+    backtick regex) so fenced code blocks earlier in the document cannot
+    mis-pair the inline spans that follow them."""
+    mentions: list[str] = []
+    for candidate in inline_code_spans(text):
+        if candidate.startswith("references/") and candidate.endswith(".md"):
+            if candidate not in mentions:
+                mentions.append(candidate)
+    return mentions
+
+
+def check_skill_bundled_references(errors: list[str]) -> None:
+    """Installed skills must be self-contained: every skill (except the
+    exempted ones) bundles at least one references/*.md depth file, the
+    SKILL.md mentions each bundled file, and every mentioned file exists."""
+
+    for skill_dir in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
+        skill_md = skill_dir / "SKILL.md"
+        if not skill_md.is_file():
+            continue  # reported by check_skills
+        text = skill_md.read_text(encoding="utf-8")
+        mentions = bundled_reference_mentions(text)
+        references_dir = skill_dir / "references"
+        bundled = (
+            sorted(path for path in references_dir.glob("*.md") if path.is_file())
+            if references_dir.is_dir()
+            else []
+        )
+
+        if skill_dir.name not in SKILLS_WITHOUT_BUNDLED_REFERENCES and not bundled:
+            fail(
+                errors,
+                f"{rel(skill_dir)}: missing bundled references/*.md depth file "
+                "(installed skills must be self-contained)",
+            )
+        for mention in mentions:
+            if not (skill_dir / mention).is_file():
+                fail(errors, f"{rel(skill_md)}: mentioned bundled reference missing: {mention}")
+        for path in bundled:
+            mention = f"references/{path.name}"
+            if mention not in mentions:
+                fail(
+                    errors,
+                    f"{rel(skill_md)}: bundled reference {mention} is never mentioned "
+                    "(SKILL.md must route to every bundled depth file)",
+                )
+
+
 def check_bibliography_integrity(errors: list[str]) -> None:
     references = ROOT / "references.bib"
     methods_reference = ROOT / "docs" / "methods-reference.md"
@@ -1080,6 +1134,26 @@ def check_validator_self_tests(errors: list[str]) -> None:
             errors,
             "validator: repository resource self-test returned "
             f"{actual_resources!r}, expected {expected_resources!r}",
+        )
+
+    bundled_reference_fixture = "\n".join(
+        [
+            "# Skill",
+            "",
+            "Load `references/estimator-playbook.md` before choosing a design;",
+            "see also `references/estimator-playbook.md` (mentioned twice) and",
+            "the non-reference tokens `docs/methods-reference.md`, `references/`,",
+            "and `references/notes.txt` which must all be ignored.",
+            "",
+        ]
+    )
+    actual_mentions = bundled_reference_mentions(bundled_reference_fixture)
+    expected_mentions = ["references/estimator-playbook.md"]
+    if actual_mentions != expected_mentions:
+        fail(
+            errors,
+            "validator: bundled-reference self-test returned "
+            f"{actual_mentions!r}, expected {expected_mentions!r}",
         )
 
     unfinished_cases = {
@@ -2374,6 +2448,7 @@ def validate(require_optional_tools: bool = False) -> None:
     check_policy_guardrails(errors)
     check_installation_guardrails(errors)
     check_skill_resource_links(errors)
+    check_skill_bundled_references(errors)
     check_bibliography_integrity(errors)
     check_tool_bindings(errors)
     check_markdown_links(errors)
