@@ -194,6 +194,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   desk-rejection audit, citation-integrity protocol, classic and modern AER
   exemplar lists.
 
+[1.5.0]: https://github.com/brycewang-stanford/AER-Skills/releases/tag/v1.5.0
 [1.4.0]: https://github.com/brycewang-stanford/AER-Skills/releases/tag/v1.4.0
 [1.3.0]: https://github.com/brycewang-stanford/AER-Skills/releases/tag/v1.3.0
 [1.2.0]: https://github.com/brycewang-stanford/AER-Skills/releases/tag/v1.2.0

@@ -438,7 +438,7 @@ AER-Skills/
     ├── aer-exemplars.md
     ├── intro-example.md
     ├── rebuttal-example.md
-    ├── dml-plr-demo/           (plus the other 15 runnable demos)
+    ├── dml-plr-demo/           (plus the other 19 runnable demos)
     └── replication-package-skeleton/
         ├── data/codebook/source-register.md
         ├── docs/exhibit-register.md

@@ -522,6 +522,24 @@ def parse_frontmatter(path: Path, errors: list[str]) -> dict[str, str]:
         fail(errors, f"{rel(path)}: missing YAML frontmatter")
         return {}
 
+    # Strict pass: skill loaders parse frontmatter with a real YAML parser, so
+    # a scalar that line-splitting tolerates (e.g. an unquoted inner colon) can
+    # still break skill loading. Enforce when PyYAML is available (CI installs it).
+    try:
+        import yaml  # type: ignore[import-untyped]
+    except ImportError:
+        pass
+    else:
+        try:
+            loaded = yaml.safe_load(match.group(1))
+        except yaml.YAMLError as exc:
+            fail(errors, f"{rel(path)}: frontmatter is not valid YAML: {exc}")
+            return {}
+        if not isinstance(loaded, dict):
+            fail(errors, f"{rel(path)}: frontmatter must be a YAML mapping")
+            return {}
+        return {str(k): str(v) for k, v in loaded.items()}
+
     fields: dict[str, str] = {}
     for line in match.group(1).splitlines():
         if not line.strip():

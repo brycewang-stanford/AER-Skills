@@ -39,14 +39,6 @@ class TestValidateRepo:
         ]
         assert offending == [], "validator errors caused by tests/:\n" + "\n".join(offending)
 
-    @pytest.mark.xfail(
-        reason=(
-            "the working tree carries in-progress validator errors outside "
-            "tests/ (e.g. new docs/*.md not yet linked from the READMEs); "
-            "this test records the full gate and passes once those are fixed"
-        ),
-        strict=False,
-    )
     def test_validator_exits_zero(self, repo_root):
         result = run_tool(repo_root, "scripts/validate_repo.py")
         assert result.returncode == 0, result.stdout
