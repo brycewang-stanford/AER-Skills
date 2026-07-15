@@ -45,6 +45,9 @@ referee-calibration:
 	python3 scripts/referee_calibration.py --selftest
 	python3 scripts/referee_calibration.py
 
+# Requires the pinned demo stack first:
+#   python3 -m pip install -r templates/python/requirements.txt
+# On a bare interpreter every demo is skipped and the gate exits non-zero.
 smoke-examples:
 	python3 scripts/run_example_smoke.py
 
