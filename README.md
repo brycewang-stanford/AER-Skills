@@ -314,7 +314,7 @@ make smoke-examples
 
 关键参考文档：
 
-- [Roadmap](docs/roadmap.md) — "全网第一自动实证 repo" 的操作性定义与月度冲刺计划
+- [Roadmap](docs/roadmap.md) — "参考级自动实证 repo" 这一目标的操作性定义与月度冲刺计划
 - [Quality scorecard](docs/quality-scorecard.md) — 机器生成的全门通过状态一页汇总
   （`make scorecard` 重新生成，preflight 防漂移）
 - [Academic Research Skills reference review](docs/academic-research-skills-review.md) —
